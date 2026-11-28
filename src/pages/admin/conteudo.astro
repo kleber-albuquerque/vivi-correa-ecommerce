@@ -1,13 +1,10 @@
 ---
 import '../../styles/global.css';
-import '../../styles/admin.css';
-import '../../styles/admin.css';
 ---
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Conteúdo do Site - Vivi Correa</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -19,43 +16,138 @@ import '../../styles/admin.css';
     </style>
 </head>
 <body class="flex h-screen overflow-hidden text-gray-800">
-    <button class="admin-burger" id="admin-burger" aria-label="Abrir menu">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-    </button>
-    <div class="admin-scrim" id="admin-scrim"></div>
-
     <aside class="w-64 bg-gray-900 text-white flex flex-col">
         <div class="p-6 text-center border-b border-gray-800">
-            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Vivi Correa" class="h-12 mx-auto brightness-0 invert" />
+            <img src="/logo.png" alt="Vivi Correa" class="h-12 mx-auto brightness-0 invert" />
             <p class="text-xs uppercase tracking-widest mt-2 text-gray-400">Admin</p>
         </div>
         <nav class="flex-1 p-4 space-y-2">
-            <a href={`${import.meta.env.BASE_URL}admin`} class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Produtos</a>
-            <a href={`${import.meta.env.BASE_URL}admin/pedidos`} class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Pedidos</a>
-            <a href={`${import.meta.env.BASE_URL}admin/config`} class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Configurações (Banner)</a>
-            <a href={`${import.meta.env.BASE_URL}admin/conteudo`} class="block px-4 py-3 bg-gray-800 rounded text-brand font-semibold">Conteúdo do Site</a>
+            <a href="/admin" class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Produtos</a>
+            <a href="/admin/pedidos" class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Pedidos</a>
+            <a href="/admin/config" class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Configurações (Banner)</a>
+            <a href="/admin/conteudo" class="block px-4 py-3 bg-gray-800 rounded text-brand font-semibold">Conteúdo do Site</a>
         </nav>
-        <div class="p-4 border-t border-gray-800">
-            <a href={`${import.meta.env.BASE_URL}`} target="_blank" class="block text-center text-sm text-gray-400 hover:text-white transition">Ver Loja Online ↗</a>
-        </div>
     </aside>
 
     <main class="flex-1 overflow-y-auto p-8">
-        <div class="max-w-3xl mx-auto">
+        <div class="max-w-4xl mx-auto">
             <h2 class="text-3xl mb-8">Conteúdo das Páginas</h2>
-            
-            <div class="bg-white p-8 rounded-lg shadow text-center">
-                <h3 class="text-xl mb-4">Em breve!</h3>
-                <p class="text-gray-500 text-sm">
-                    Aqui a Vivi poderá editar os textos da página "Quem Somos" e "Ajuda/Políticas" diretamente pelo painel.
-                </p>
-            </div>
+
+            <form id="form-conteudo" class="space-y-6">
+
+                <!-- Imagem do Quem Somos -->
+                <div class="bg-white p-6 rounded-lg shadow border border-gray-100">
+                    <label class="block font-bold text-gray-800 mb-2">Imagem da Página "Quem Somos"</label>
+                    <input type="file" id="imagem-quem-somos" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand/10 file:text-brand hover:file:bg-brand/20 cursor-pointer border p-2 rounded">
+                    <div id="preview-imagem-quem-somos" class="w-32 h-32 bg-gray-100 border rounded mt-2 hidden">
+                        <img src="" class="w-full h-full object-cover rounded">
+                    </div>
+                </div>
+
+                <!-- Quem Somos Texto -->
+                <div class="bg-white p-6 rounded-lg shadow border border-gray-100">
+                    <label class="block font-bold text-gray-800 mb-2">Texto "Quem Somos"</label>
+                    <textarea id="texto-quem_somos" rows="5" class="w-full border border-gray-300 p-3 rounded text-sm focus:outline-none focus:border-brand"></textarea>
+                </div>
+
+                <!-- Blocos de Ajuda -->
+                <div class="bg-white p-6 rounded-lg shadow border border-gray-100">
+                    <label class="block font-bold text-gray-800 mb-2">Ajuda: Prazo de Entrega</label>
+                    <textarea id="texto-ajuda_frete" rows="3" class="w-full border border-gray-300 p-3 rounded text-sm focus:outline-none focus:border-brand"></textarea>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow border border-gray-100">
+                    <label class="block font-bold text-gray-800 mb-2">Ajuda: Guia de Medidas</label>
+                    <textarea id="texto-ajuda_medidas" rows="3" class="w-full border border-gray-300 p-3 rounded text-sm focus:outline-none focus:border-brand"></textarea>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow border border-gray-100">
+                    <label class="block font-bold text-gray-800 mb-2">Ajuda: Cuidados com a Joia</label>
+                    <textarea id="texto-ajuda_cuidados" rows="3" class="w-full border border-gray-300 p-3 rounded text-sm focus:outline-none focus:border-brand"></textarea>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow border border-gray-100">
+                    <label class="block font-bold text-gray-800 mb-2">Ajuda: Trocas e Devoluções</label>
+                    <textarea id="texto-ajuda_trocas" rows="3" class="w-full border border-gray-300 p-3 rounded text-sm focus:outline-none focus:border-brand"></textarea>
+                </div>
+
+                <button type="submit" id="btn-salvar" class="w-full bg-brand text-white py-4 rounded font-bold uppercase tracking-wider text-sm hover:bg-[#7a654b] transition shadow">
+                    Salvar Alterações
+                </button>
+                <p id="msg-sucesso" class="text-green-600 text-center font-bold hidden">Conteúdo atualizado com sucesso!</p>
+            </form>
         </div>
     </main>
-        <script src="../../scripts/admin-menu.js"></script>
+
+    <script>
+        const supabase = window.supabase.createClient(import.meta.env.PUBLIC_SUPABASE_URL, import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
+
+        const chaves = ['quem_somos', 'ajuda_frete', 'ajuda_medidas', 'ajuda_cuidados', 'ajuda_trocas'];
+
+        async function carregarConteudo() {
+            const { data } = await supabase.from('conteudo_site').select('*');
+
+            if (data) {
+                data.forEach(item => {
+                    const campo = document.getElementById(`texto-${item.chave}`);
+                    if (campo) campo.value = item.texto;
+
+                    // Se for a chave quem_somos e tiver imagem
+                    if (item.chave === 'quem_somos' && item.imagem_url) {
+                        const preview = document.getElementById('preview-imagem-quem-somos');
+                        preview.classList.remove('hidden');
+                        preview.querySelector('img').src = item.imagem_url;
+                    }
+                });
+            }
+        }
+        carregarConteudo();
+
+        // Upload da imagem do Quem Somos
+        let arquivoImagem = null;
+        document.getElementById('imagem-quem-somos').addEventListener('change', (e) => {
+            arquivoImagem = e.target.files[0];
+            if (arquivoImagem) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const preview = document.getElementById('preview-imagem-quem-somos');
+                    preview.classList.remove('hidden');
+                    preview.querySelector('img').src = e.target.result;
+                };
+                reader.readAsDataURL(arquivoImagem);
+            }
+        });
+
+        document.getElementById('form-conteudo').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btn-salvar');
+            btn.innerText = 'Salvando...';
+            btn.disabled = true;
+
+            // 1. Atualiza textos
+            for (const chave of chaves) {
+                const texto = document.getElementById(`texto-${chave}`).value;
+                await supabase.from('conteudo_site').update({ texto: texto }).eq('chave', chave);
+            }
+
+            // 2. Atualiza imagem do Quem Somos (se houver upload)
+            if (arquivoImagem) {
+                const fileName = `quem_somos_${Date.now()}.${arquivoImagem.name.split('.').pop()}`;
+                const { error: uploadError } = await supabase.storage.from('produtos').upload(fileName, arquivoImagem);
+
+                if (!uploadError) {
+                    const { data: publicUrlData } = supabase.storage.from('produtos').getPublicUrl(fileName);
+                    await supabase.from('conteudo_site').update({ imagem_url: publicUrlData.publicUrl }).eq('chave', 'quem_somos');
+                } else {
+                    alert('Erro ao subir imagem: ' + uploadError.message);
+                }
+            }
+
+            document.getElementById('msg-sucesso').classList.remove('hidden');
+            btn.innerText = 'Salvar Alterações';
+            btn.disabled = false;
+            setTimeout(() => document.getElementById('msg-sucesso').classList.add('hidden'), 3000);
+        });
+    </script>
 </body>
 </html>
