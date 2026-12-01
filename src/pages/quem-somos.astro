@@ -5,6 +5,7 @@ import { createClient } from '@supabase/supabase-js';
 
 const supabase = createClient(import.meta.env.PUBLIC_SUPABASE_URL, import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
 const { data: pagina } = await supabase.from('conteudo_site').select('*').eq('chave', 'quem_somos').single();
+import { path } from '../utils/url';
 ---
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -36,7 +37,7 @@ const { data: pagina } = await supabase.from('conteudo_site').select('*').eq('ch
         </div>
     </main>
     <footer class="bg-gray-900 text-white py-16 text-center text-sm mt-12">
-        <img src="/logo.png" alt="Vivi Correa" class="h-12 mx-auto mb-6 brightness-0 invert opacity-50" />
+        <img src={path('logo.png')} alt="Vivi Correa" class="h-12 mx-auto mb-6 brightness-0 invert opacity-50" />
         <p class="text-gray-400">&copy; 2026 Vivi Correa. Todos os direitos reservados.</p>
     </footer>
 </body>

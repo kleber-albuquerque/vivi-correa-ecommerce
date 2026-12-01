@@ -28,6 +28,7 @@ produtos?.forEach(p => {
         colecoes[p.colecao] = (colecoes[p.colecao] || 0) + 1;
     }
 });
+import { path } from '../../utils/url';
 ---
 
 <!DOCTYPE html>
@@ -47,17 +48,17 @@ produtos?.forEach(p => {
 
     <aside class="w-64 bg-gray-900 text-white flex flex-col">
         <div class="p-6 text-center border-b border-gray-800">
-            <img src="/logo.png" alt="Vivi Correa" class="h-12 mx-auto brightness-0 invert" />
+            <img src={path('logo.png')} alt="Vivi Correa" class="h-12 mx-auto brightness-0 invert" />
             <p class="text-xs uppercase tracking-widest mt-2 text-gray-400">Admin</p>
         </div>
         <nav class="flex-1 p-4 space-y-2">
-            <a href="/admin" class="block px-4 py-3 bg-gray-800 rounded text-brand font-semibold">Produtos</a>
-            <a href="/admin/pedidos" class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Pedidos</a>
-            <a href="/admin/config" class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Configurações (Banner)</a>
-            <a href="/admin/conteudo" class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Conteúdo do Site</a>
+            <a href={path('admin')} class="block px-4 py-3 bg-gray-800 rounded text-brand font-semibold">Produtos</a>
+            <a href={path('admin', 'pedidos')} class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Pedidos</a>
+            <a href={path('admin', 'config')} class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Configurações (Banner)</a>
+            <a href={path('admin', 'conteudo')} class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Conteúdo do Site</a>
         </nav>
         <div class="p-4 border-t border-gray-800">
-            <a href="/" target="_blank" class="block text-center text-sm text-gray-400 hover:text-white transition">Ver Loja Online ↗</a>
+            <a href={path()} target="_blank" class="block text-center text-sm text-gray-400 hover:text-white transition">Ver Loja Online ↗</a>
         </div>
     </aside>
 
@@ -108,7 +109,7 @@ produtos?.forEach(p => {
         <!-- Lista de Produtos -->
         <div class="flex justify-between items-center mb-4">
             <h2 class="text-3xl">Gerenciar Produtos</h2>
-            <a href="/editar" class="bg-brand text-white px-6 py-2 rounded shadow hover:bg-[#7a654b] transition font-semibold">+ Adicionar Peça</a>
+            <a href={path('editar')} class="bg-brand text-white px-6 py-2 rounded shadow hover:bg-[#7a654b] transition font-semibold">+ Adicionar Peça</a>
         </div>
 
         <div class="bg-white rounded-lg shadow overflow-x-auto">
@@ -154,7 +155,7 @@ produtos?.forEach(p => {
                                     }
                                 </td>
                                 <td class="p-4 text-right">
-                                    <a href={`/editar?id=${produto.id}`} class="text-brand hover:text-[#7a654b] text-sm font-bold border border-brand px-3 py-1 rounded transition">Editar</a>
+                                    <a href={path('editar') + `?id=${produto.id}`} class="text-brand hover:text-[#7a654b] text-sm font-bold border border-brand px-3 py-1 rounded transition">Editar</a>
                                 </td>
                             </tr>
                         )

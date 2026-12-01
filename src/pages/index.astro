@@ -33,6 +33,7 @@ const { data: destaques } = await supabase.from('produtos').select('*').eq('dest
 const { data: aneis } = await supabase.from('produtos').select('*').eq('categoria', 'Anéis');
 const { data: brincos } = await supabase.from('produtos').select('*').eq('categoria', 'Brincos');
 const { data: colares } = await supabase.from('produtos').select('*').eq('categoria', 'Colares');
+import { path } from '../utils/url';
 ---
 
 <!DOCTYPE html>
@@ -87,7 +88,7 @@ const { data: colares } = await supabase.from('produtos').select('*').eq('catego
                         <h2 class="text-3xl text-gray-900 mb-2">Nossas Coleções</h2>
                         <p class="text-gray-500 text-sm">Explore as histórias por trás de cada criação</p>
                     </div>
-                    <a href="colecoes" class="text-sm text-brand hover:underline font-semibold hidden md:block mb-2">Ver todas →</a>
+                    <a href={path('colecoes')} class="text-sm text-brand hover:underline font-semibold hidden md:block mb-2">Ver todas →</a>
                 </div>
                 
                 <div class="relative">
@@ -145,7 +146,7 @@ const { data: colares } = await supabase.from('produtos').select('*').eq('catego
             <div class="container mx-auto px-6">
                 <div class="flex justify-between items-end mb-8">
                     <div><h2 class="text-3xl text-gray-900 mb-2">Anéis</h2><p class="text-gray-500 text-sm">Delicadeza que marca presença</p></div>
-                    <a href="aneis" class="text-sm text-brand hover:underline font-semibold hidden md:block mb-2">Ver todos →</a>
+                    <a href={path('aneis')} class="text-sm text-brand hover:underline font-semibold hidden md:block mb-2">Ver todos →</a>
                 </div>
                 <div class="relative">
                     <button class="scroll-btn-prev absolute -left-4 top-1/2 -translate-y-1/2 bg-white shadow-lg border border-gray-100 p-2 rounded-full opacity-0 group-hover/section:opacity-100 transition z-10 hidden md:block"><svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
@@ -168,7 +169,7 @@ const { data: colares } = await supabase.from('produtos').select('*').eq('catego
             <div class="container mx-auto px-6">
                 <div class="flex justify-between items-end mb-8">
                     <div><h2 class="text-3xl text-gray-900 mb-2">Brincos</h2><p class="text-gray-500 text-sm">O brilho perfeito para o seu olhar</p></div>
-                    <a href="brincos" class="text-sm text-brand hover:underline font-semibold hidden md:block mb-2">Ver todos →</a>
+                    <a href={path('brincos')} class="text-sm text-brand hover:underline font-semibold hidden md:block mb-2">Ver todos →</a>
                 </div>
                 <div class="relative">
                     <button class="scroll-btn-prev absolute -left-4 top-1/2 -translate-y-1/2 bg-white shadow-lg border border-gray-100 p-2 rounded-full opacity-0 group-hover/section:opacity-100 transition z-10 hidden md:block"><svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
@@ -191,7 +192,7 @@ const { data: colares } = await supabase.from('produtos').select('*').eq('catego
             <div class="container mx-auto px-6">
                 <div class="flex justify-between items-end mb-8">
                     <div><h2 class="text-3xl text-gray-900 mb-2">Colares</h2><p class="text-gray-500 text-sm">Para iluminar o seu colo</p></div>
-                    <a href="colares" class="text-sm text-brand hover:underline font-semibold hidden md:block mb-2">Ver todos →</a>
+                    <a href={path('colares')} class="text-sm text-brand hover:underline font-semibold hidden md:block mb-2">Ver todos →</a>
                 </div>
                 <div class="relative">
                     <button class="scroll-btn-prev absolute -left-4 top-1/2 -translate-y-1/2 bg-white shadow-lg border border-gray-100 p-2 rounded-full opacity-0 group-hover/section:opacity-100 transition z-10 hidden md:block"><svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
@@ -214,8 +215,8 @@ const { data: colares } = await supabase.from('produtos').select('*').eq('catego
     <footer class="bg-gray-900 text-white py-16 text-center text-sm">
         <img src="logo.png" alt="Vivi Correa" class="h-12 mx-auto mb-6 brightness-0 invert opacity-50" />
         <div class="flex justify-center gap-6 mb-8 text-gray-400">
-            <a href="quem-somos" class="hover:text-white transition">Quem Somos</a>
-            <a href="ajuda" class="hover:text-white transition">Ajuda & Políticas</a>
+            <a href={path('quem-somos')} class="hover:text-white transition">Quem Somos</a>
+            <a href={path('ajuda')} class="hover:text-white transition">Ajuda & Políticas</a>
             <a href="https://wa.me/5571991064721" target="_blank" class="hover:text-white transition">Fale Conosco</a>
         </div>
         <p class="text-gray-500 text-xs">&copy; 2026 Vivi Correa. Todos os direitos reservados.</p>

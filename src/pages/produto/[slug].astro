@@ -31,6 +31,7 @@ const { data: produto } = await supabase
   .single();
 
 const imagens = [produto.imagem_url, ...(produto.galeria_urls || [])].filter(Boolean);
+import { path } from '../../utils/url';
 ---
 
 <!DOCTYPE html>
@@ -119,10 +120,10 @@ const imagens = [produto.imagem_url, ...(produto.galeria_urls || [])].filter(Boo
     </main>
 
     <footer class="bg-gray-900 text-white py-16 text-center text-sm">
-        <img src="/logo.png" alt="Vivi Correa" class="h-12 mx-auto mb-6 brightness-0 invert opacity-50" />
+        <img src={path('logo.png')} alt="Vivi Correa" class="h-12 mx-auto mb-6 brightness-0 invert opacity-50" />
         <div class="flex justify-center gap-6 mb-8 text-gray-400">
-            <a href="/quem-somos" class="hover:text-white transition">Quem Somos</a>
-            <a href="/ajuda" class="hover:text-white transition">Ajuda & Políticas</a>
+            <a href={path('quem-somos')} class="hover:text-white transition">Quem Somos</a>
+            <a href={path('ajuda')} class="hover:text-white transition">Ajuda & Políticas</a>
             <a href="https://wa.me/5571991064721" target="_blank" class="hover:text-white transition">Fale Conosco</a>
         </div>
         <p class="text-gray-500 text-xs">&copy; 2026 Vivi Correa. Todos os direitos reservados.</p>

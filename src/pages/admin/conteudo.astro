@@ -1,5 +1,6 @@
 ---
 import '../../styles/global.css';
+import { path } from '../../utils/url';
 ---
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -18,14 +19,14 @@ import '../../styles/global.css';
 <body class="flex h-screen overflow-hidden text-gray-800">
     <aside class="w-64 bg-gray-900 text-white flex flex-col">
         <div class="p-6 text-center border-b border-gray-800">
-            <img src="/logo.png" alt="Vivi Correa" class="h-12 mx-auto brightness-0 invert" />
+            <img src={path('logo.png')} alt="Vivi Correa" class="h-12 mx-auto brightness-0 invert" />
             <p class="text-xs uppercase tracking-widest mt-2 text-gray-400">Admin</p>
         </div>
         <nav class="flex-1 p-4 space-y-2">
-            <a href="/admin" class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Produtos</a>
-            <a href="/admin/pedidos" class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Pedidos</a>
-            <a href="/admin/config" class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Configurações (Banner)</a>
-            <a href="/admin/conteudo" class="block px-4 py-3 bg-gray-800 rounded text-brand font-semibold">Conteúdo do Site</a>
+            <a href={path('admin')} class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Produtos</a>
+            <a href={path('admin', 'pedidos')} class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Pedidos</a>
+            <a href={path('admin', 'config')} class="block px-4 py-3 hover:bg-gray-800 rounded transition text-gray-300">Configurações (Banner)</a>
+            <a href={path('admin', 'conteudo')} class="block px-4 py-3 bg-gray-800 rounded text-brand font-semibold">Conteúdo do Site</a>
         </nav>
     </aside>
 
